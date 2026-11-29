@@ -61,7 +61,7 @@ suppressPackageStartupMessages(library(gt))
 
 # Search files in relation to the project repository directory, so that the
 # code remains renderable no matter where it is called from
-REPO <- rprojroot::find_root(rprojroot::has_file("CATLAS.Rproj"))
+REPO <- rprojroot::find_root(rprojroot::has_file("catlas.Rproj"))
 MANUSCRIPT <- "forward-blocking-attention-01"
 
 # Bibliography and citation style, for the references of R1 and the exports
@@ -217,12 +217,16 @@ fba_allergy_online_02 <- preregr::prereg_specify(
   fba_allergy_online_02,
 
   # Estimated duration
-  PD1_start = "24.11.2026",
-  PD1_end = "12.12.2028",
+  PD1_start = "30.11.2026",
+  PD1_end = "31.12.2028",
 
   # Ethics
-  PD2 = "Not yet but is planned",
-  #PD2_1 = "",
+  PD2 = "Yes",
+  PD2_1 = prereg_text("
+    Approved by the Ethics Committee of the Institute of Psychology of the Czech
+    Academy of Sciences on 23 November 2026; the approval number will be
+    reported in the manuscript.
+  "),
 
   # Conflict of interest
   PD3 = prereg_text(
@@ -235,8 +239,11 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     "Third-party funding by public or private research funding
     organisation/foundation"
   ),
-  PD4_1 = "Institute of Psychology of the Czech Academy of Sciences",
-  PD4_2 = "Ministry of Education, Youth and Sports of the Czech Republic",
+  PD4_2 = prereg_text("
+    Institute of Psychology of the Czech Academy of Sciences; Ministry of
+    Education, Youth and Sports of the Czech Republic and the European Union
+    (OP JAK, project MEDIS:ON)
+  "),
   PD4_5 = "CZ.02.01.01/00/23_025/0008713",
 
   # Software
@@ -266,7 +273,7 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     `catlasr` R package (<https://github.com/josefmana/catlasr>), and the
     analysis notebooks, including this registration and the power analysis
     behind it, in the `CATLAS` repository
-    (<https://github.com/josefmana/CATLAS>).
+    (<https://github.com/josefmana/catlas>).
 
     The raw data, i.e., the trial-level responses (the choice, its correctness,
     the confidence rating and the response times of every trial), the yes/no
@@ -277,23 +284,20 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     rules of AP1 and records them in the data set's provenance, so that every
     analysis set of AP1 can be selected from it. As participants are told
     before giving consent, their free-text answers, e-mail addresses and
-    platform identifiers are never shared, and their age and sex are reported
-    only as aggregates (means and proportions) in the manuscript.
+    platform identifiers are not shared, and their age and sex are reported
+    only as aggregates (means and frequencies) in the manuscript.
   "),
 
   # Other information: standard lab practices
   PD8 = prereg_text("
-    **Ethics.** The study is submitted to the ethics committee of the Institute
-    of Psychology of the Czech Academy of Sciences.
-
-    **Software.** The `catlasr` R package (version {{version_catlasr}}, tag
-    `v{{version_catlasr}}` of its repository) implements the import and
-    validation of the raw data, the recording of exclusion rules in provenance,
-    the learning check and the blocking indices, which the analysis plan refers
-    to by function name. The data are processed with this version or its
+    **Software.** The import and validation of the raw data, the recording of 
+    exclusion rules in provenance, the learning check and the blocking indices,
+    which the analysis plan refers to by function name, are implemented via the
+    `catlasr` R package (version {{version_catlasr}}, tag `v{{version_catlasr}}`
+    of its repository). The data are processed with this version or its 
     development version {{version_catlasr}}.9000 throughout. Any change in the
-    development version to these functions that could alter a reported number
-    is reported as a deviation from this registration.
+    development version to the functions that could alter a reported number
+    will be recorded as a deviation from this registration.
   ")
 )
 ```
@@ -312,8 +316,8 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     **Background.** In forward blocking, a cue is learned about less when
     presented with another cue that already predicts the outcome. In the
     three-stage design of @beesley2011, blocked cues are also learned about
-    less when paired with new outcomes, indicating selective inattention to
-    the blocked cues.
+    less when paired with new competing cues and new outcomes, indicating
+    selective inattention to the blocked cues.
 
     **Objectives.** To replicate the three-stage blocking effect in a large
     online sample and to select the blocking index for the extension study to
@@ -321,8 +325,8 @@ fba_allergy_online_02 <- preregr::prereg_specify(
 
     **Participants.** Students of the LABELS participant pool of Charles
     University, tested online. Recruitment of {{n1_recruit}} participants at
-    look 1, aiming at {{n1_planned}} (at least {{n1_min}}) in the primary
-    analysis set, with a pre-registered top-up at look 2 (see M3).
+    look 1, aiming at {{n1_planned}} (minimum {{n1_min}}) in the primary
+    analysis set, with a pre-registered top-up at look 2, if needed (see M3).
 
     **Method.** A within-participant three-stage modified allergist task.
     Blocking is tested by one-sided one-sample *t*-tests of the original index
@@ -360,26 +364,27 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     behavioural studies suggest that it is often accompanied by learned
     inattention to the blocked cue [@kruschke2005; @lepelley2007; @beesley2011].
     
-    Learned-attention models explain it either by rapid attentional shifts or by
-    attentional competition [@kruschke2001]. @paskewitz2020 proposed a design
-    that could adjudicate between these two explanations, which is yet to be
-    experimentally tested. Whereas in the canonical two-stage design, blocking
-    can be explained without any attentional mechanism [@sewell2012], in the
-    three-stage design of @lepelley2007 and @beesley2011, blocked and control
-    cues are paired with new outcomes in a third stage, in the absence of their
-    former competitors, so that a deficit in learning about the blocked cue must
-    generalise beyond its original association. This design thus requires an
-    attentional mechanism [@paskewitz2020] and forms the basis of the planned
-    extension study.
+    Learned-attention models explain blocking either by rapid attentional shifts 
+    or by attentional competition [@kruschke2001]. @paskewitz2020 proposed an
+    experimental design that could adjudicate between these two explanations,
+    which is yet to be experimentally tested. Whereas in the canonical two-stage
+    design, blocking can be explained without any attentional mechanism
+    [@sewell2012], in the three-stage design of @lepelley2007 and @beesley2011,
+    blocked and control cues are paired with new outcomes in a third stage, in
+    the absence of their former competitors, so that a deficit in learning about
+    the blocked cue must generalise beyond its original association. Within the
+    associative learning theories of blocking, this design thus requires an
+    attentional mechanism [@paskewitz2020], which is why it forms the basis of
+    the planned extension study.
 
-    However, blocking may not as reliable as its standing in the literature
-    suggests. @maes2016 failed to detect it in fifteen replications of published
-    rodent paradigms. The extension of the three-stage design aim at in this
-    study is therefore preceded by a replication of its behavioural result in
+    However, blocking may not be as reliable as its standing in the literature
+    suggests, as demonstrated by @maes2016 failing to detect it in fifteen
+    replications of published rodent paradigms. The extension of the three-stage
+    design is therefore preceded by a replication of its behavioural result in
     the setting in which the extension will run, i.e., an online experiment. A
     pilot study of the present procedure (`fba-allergy-online-01`, see M2) found
     effects in the predicted direction, but was too imprecise to decide about
-    its reliability.
+    their reliability.
   "),
 
   # Objectives and research questions
@@ -430,7 +435,10 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     reliability paradox, @hedge2018], which lowers precision of any later
     correlation estimates of blocking as a trait with other trait-like variables
     (e.g., correlating a behavioural with eye-tracking blocking index by
-    @beesley2011).
+    @beesley2011). Finally, E1 serves to bolster statistical rigour of the
+    results presentation by providing evaluation of the results in a framework
+    that is adjacent but alternative to the main null hypothesis significance
+    approach to the primary objectives.
 
     - **E1.** Given the sample reached, what are the probabilities of a sign
       error and the expected exaggeration of a significant estimate
@@ -449,6 +457,13 @@ fba_allergy_online_02 <- preregr::prereg_specify(
 
     - **E4b.** If blocking drifts, does it drift towards zero fast enough to
       matter in practice (Bayesian mixed models)?
+      
+    Given the plan to include three experiments in a single manuscript, the
+    exploratory questions other than E1 will not be the subject of the main
+    text of the manuscript. Instead, their answers will be presented in
+    supplementary materials, conference presentations, student theses, or as
+    part of the Quarto manuscript on the project's website
+    (<https://josefmana.github.io/catlas/>).
   ")
 )
 ```
@@ -487,8 +502,8 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     {{print_d(d_bi3[['naive']])}} for BI~3~. Its retention sets the assumed
     retention of M3.2.
 
-    The pilot's participants are not eligible for this study, and its data are
-    never pooled with this study's data. Its analyses are documented in the
+    The pilot's participants are not eligible for this study, and its data will
+    not be pooled with this study's data. Its analyses are documented in the
     notebook *2 · Feasibility Study* (`02-feasibility-study.qmd`) of the
     `CATLAS` repository.
   "),
@@ -522,7 +537,7 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     pilot's Full sample) and *Worst* ({{print_d(scenarios[['worst']])}}, the
     pilot's Naive set). A single test needs
     {{pick_size(sizes, 'realistic', 0.90)}} participants for 90% power under the
-    *Realistic* scenario and {{n1_planned}} for 95%.
+    *Realistic* scenario and {{n1_planned}} participants for 95% power.
 
     **Retention.** The retention, i.e., the share of recruited participants
     who reach the final Naive set, is assumed to be
@@ -556,8 +571,8 @@ fba_allergy_online_02 <- preregr::prereg_specify(
 
   # Stopping rule
   M3_stopping_rule = prereg_text("
-    **Look 1** is the replication proper. Recruitment closes once {{n1_recruit}}
-    participants have started the experiment ({{n1_planned}} /
+    **Look 1** is the replication proper. Recruitment closes once at least
+    {{n1_recruit}} participants have started the experiment ({{n1_planned}} /
     {{retention_assumed}}), and the data are analysed once recruitment has
     closed, provided at least {{n1_min}} of them reach the final Naive set. If
     fewer participants do, recruitment continues in batches sized to reach
@@ -606,8 +621,8 @@ fba_allergy_online_02 <- preregr::prereg_specify(
 
   # Planned participant characteristics
   M4_characteristics = prereg_text("
-    Charles University students, primarily of Czech nationality, 18–35 years
-    old, with an expected predominance of women. Each participant must be at
+    Charles University students, primarily of Czech nationality, aged 18 or
+    over, with an expected predominance of women. Each participant must be at
     least 18 years of age and run the experiment on a laptop or desktop
     computer. No participant characteristics are targeted.
   "),
@@ -621,10 +636,10 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     psycholingvistiky\" (ABO700887) at Charles University, the same for every
     participant. Participation is confirmed by a screenshot of the farewell
     screen or by the e-mail address that participants may enter after giving
-    consent. The address is optional (participants who prefer to stay anonymous
-    enter \"x\"), is used solely for the credit, is separated from the responses
-    when the data are downloaded, and is deleted once LABELS has confirmed
-    participation.
+    informed consent. The e-mail address is optional (participants who prefer to
+    stay anonymous enter \"x\"), is used solely for the credit, is separated
+    from the responses when the data are downloaded, and is deleted once
+    participation has been confirmed to the course lecturers.
   "),
 
   # Drop-out
@@ -632,7 +647,11 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     Participants who leave before completing the first test block are excluded
     (rule 3 of AP1) and not replaced. Participants who leave later keep the test
     blocks they completed, with BI~2~ using their first test block only and
-    BI~3~ all the test blocks present (see AP5).
+    BI~3~ all the test blocks present (see AP5). However, no participant who
+    finishes the experiment prematurely can reach the primary Naive analysis
+    set, because reaching it requires evidence of not knowing the study design,
+    that is established only after the experiment finishes, on the final
+    debriefing slides of the study.
   "),
 
   # Masking
@@ -650,11 +669,12 @@ fba_allergy_online_02 <- preregr::prereg_specify(
   # Ensuring quality during data collection
   M7 = prereg_text("
     During data collection, only attrition, completion time and the yield of the
-    learning check are monitored, to detect technical problems. Neither index is
-    computed before the analysis of a look. A technical failure that invalidates
-    data (e.g., lost uploads) may stop data collection until it is fixed; any
-    stop is reported with its reason. Any look at either index outside the looks
-    of M3.3 is a deviation from this protocol.
+    learning check are monitored, to detect technical problems. Neither blocking
+    index is computed before the analysis of a look. A technical failure that
+    invalidates data (e.g., lost uploads) may stop data collection until it is
+    fixed; any such stop will be reported with its reason. Any look at either
+    blocking index outside the looks of M3.3 will be a deviation from this
+    protocol.
   ")
 )
 ```
@@ -786,7 +806,7 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     [@dickinson1996; @lochmann2003]. A browser check first turns away devices
     whose browser reports itself as mobile (mostly phones). A welcome screen,
     which asks participants to reserve about 25 to 30 minutes, a stable
-    internet connection and a quiet environment, and four screens of study
+    internet connection and a quiet environment, and five screens of study
     information precede the informed consent. Declining consent ends the
     experiment and deletes the data recorded so far. Participants may then
     enter an e-mail address for the course credit (M4.5), state their sex and
@@ -902,7 +922,7 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     provenance record of the pilot's data. Rule 1 is reworded because declining
     consent now deletes the data recorded until that point and it is applied
     first so that a declined run is not counted under rule 2. Rule 5 is reworded
-    for the new debriefing question.
+    for the new debriefing questions.
 
     {{paste(rules_02, collapse = '\n')}}
 
@@ -935,8 +955,8 @@ fba_allergy_online_02 <- preregr::prereg_specify(
 
   # Preprocessing and quality control during analyses
   AP4 = prereg_text("
-    The JATOS study results are imported, validated and anonymised with the
-    `catlasr` R package (PD8), and downloaded with `pull_jatos_batches()`.
+    The JATOS study results are downloaded with `pull_jatos_batches()` and
+    then imported, validated and anonymised with the `catlasr` R package (PD8).
     During the experiment, every trial is streamed to JATOS upon its end and, at
     the end of a run, the complete jsPsych data are also uploaded as the result
     file `jspsych-data.json` (`result_file = \"jspsych-data.json\"`). For every
@@ -1000,27 +1020,27 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     exclusion rule; the age and sex of every analysis set, in aggregate only;
     the duration of the run. For the learning stages: the accuracy per stage and
     block, by cue type (learning curves). For each index and analysis set: the
-    mean and standard deviation (`aggregate_blocking()`), the 90% confidence
-    interval of the mean, and *d*~z~ (mean divided by standard deviation) with
-    its exact 90% confidence interval, obtained by inverting the noncentral *t*
-    distribution. 90% CIs are selected instead of their more typical 95%
-    counterparts because the former align better with the one-sided test applied
-    to the data. Finally, per-block means of both indices are plotted across the
-    six test blocks.
+    mean and standard deviation (`catlasr::aggregate_blocking()`), the 90%
+    confidence interval of the mean, and *d*~z~ (mean divided by standard
+    deviation) with its exact 90% confidence interval, obtained by inverting the
+    noncentral *t* distribution. 90% CIs are selected instead of their more
+    typical 95% counterparts because the former align better with the one-sided
+    test applied to the data. Finally, per-block means of both indices are
+    plotted across the six test blocks.
   "),
 
   # Statistical models
   AP8 = prereg_text("
     **H1.** One-sided one-sample *t*-test of the per-participant BI~2~
-    (`index_blocking()`, AP4) against zero (alternative: mean greater than
-    zero), in the Naive set, at each look of M3.3. At look 2, the test uses all
-    participants of the Naive set (looks 1 and 2 together) and the critical
+    (`catlasr::index_blocking()`, AP4) against zero (alternative: mean greater
+    than zero), in the Naive set, at each look of M3.3. At look 2, the test uses
+    all participants of the Naive set (looks 1 and 2 together) and the critical
     value of the two-look design, computed with `rpact::getAnalysisResults()`
     from the stage-wise sample sizes, means and standard deviations (*t*-based,
     version {{version_rpact}} at registration).
 
     **H2.** The same test of the per-participant BI~3~, at the same looks and
-    boundaries.
+    boundaries as H1.
 
     **Correction for multiple testing.** BI~2~ and BI~3~ are not corrected for
     each other, because they decide different questions: only BI~2~ decides the
@@ -1029,11 +1049,12 @@ fba_allergy_online_02 <- preregr::prereg_specify(
 
     **Sensitivity analyses.** *d*~z~ with its 90% confidence interval for both
     indices in the Full sample and in the Learned set. These estimates are
-    reported, but do not decide anything.
+    reported, but do not carry decision weight for either the replication or
+    the choice of the extension study's blocking index.
 
     **Estimates after look 2.** If the study stops at look 2, the effect is
     reported as the median-unbiased estimate with its confidence interval under
-    the stage-wise ordering, which correct the bias of the naive estimate after
+    the stage-wise ordering, which corrects the bias of the naive estimate after
     a sequential design, alongside the naive estimate.
   "),
 
@@ -1060,17 +1081,18 @@ fba_allergy_online_02 <- preregr::prereg_specify(
     M3.3). H1 and H2 are separate hypotheses without sub-hypotheses. The result
     of BI~2~ alone decides whether the replication succeeds (H1); the result of
     BI~3~ alone decides which index carries on to `fba-allergy-online-03`. The
-    decision tree:
+    decision tree is as follows:
 
     {{paste(decisions_02, collapse = '\n')}}
 
     A failure at look 2 of both indices ends the online line of studies: the
     next step is a laboratory replication with eye tracking. No smallest effect
     size of interest is defined. The design is planned for 80% overall power at
-    *d*~z~ = {{print_d(scenarios[['worst']])}}, the smallest of the scenarios.
-    For the extension study, *d*~z~ of the selected index is reported with its
-    95% confidence interval, because the extension study tests a two-sided
-    hypothesis adjudicating between two competing theories.
+    *d*~z~ = {{print_d(scenarios[['worst']])}}, the smallest of the scenarios
+    considered in this study. For the extension study, *d*~z~ of the selected
+    index is reported with its 95% confidence interval, because the extension
+    study tests a two-sided hypothesis adjudicating between two competing
+    theories, which make opposite predictions.
   "),
 
   # Exploratory analyses
@@ -1118,7 +1140,10 @@ fba_allergy_online_02 <- preregr::prereg_specify(
   "),
 
   # Other information
-  AP12 = "Deviations from this registration are reported and justified in the manuscript."
+  AP12 = prereg_text("
+    Deviations from this registration will be reported and justified in the
+    manuscript.
+  ")
 )
 ```
 
